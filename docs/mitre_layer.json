@@ -1,0 +1,29 @@
+{
+  "name": "cloud-csv-engine AWS Validation",
+  "versions": {
+    "attack": "15",
+    "navigator": "4.9.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Resultados de Continuous Security Validation (CSV) na AWS via Stratus Red Team.",
+  "techniques": [
+    {
+      "techniqueID": "T1098",
+      "color": "#e74c3c",
+      "comment": "Status: BLINDSPOT | Fonte: Nenhum (Timeout) | MTTD: >120s",
+      "enabled": true,
+      "score": 0
+    }
+  ],
+  "legendItems": [
+    {
+      "label": "DETECTADO (GuardDuty / EventBridge)",
+      "color": "#2ecc71"
+    },
+    {
+      "label": "BLINDSPOT (Sem alerta nativo)",
+      "color": "#e74c3c"
+    }
+  ]
+}
