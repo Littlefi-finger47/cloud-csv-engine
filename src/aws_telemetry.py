@@ -48,16 +48,17 @@ def poll_guardduty_finding(
 
         if finding_ids:
             details = client.get_findings(DetectorId=detector_id, FindingIds=finding_ids)
-            finding = details["Findings"][0]
-            detected_at = datetime.fromisoformat(finding["CreatedAt"].replace("Z", "+00:00"))
-            mttd = max(0.0, (detected_at - t0).total_seconds())
-            return {
-                "source": "GuardDuty",
-                "title": finding["Title"],
-                "type": finding["Type"],
-                "severity": finding["Severity"],
-                "mttd_seconds": round(mttd, 2),
-            }
+            for finding in details["Findings"]:
+                detected_at = datetime.fromisoformat(finding["CreatedAt"].replace("Z", "+00:00"))
+                if detected_at >= t0:
+                    mttd = (detected_at - t0).total_seconds()
+                    return {
+                        "source": "GuardDuty",
+                        "title": finding["Title"],
+                        "type": finding["Type"],
+                        "severity": finding["Severity"],
+                        "mttd_seconds": round(mttd, 2),
+                    }
 
         time.sleep(poll_interval)
 
