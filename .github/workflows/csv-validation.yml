@@ -1,0 +1,41 @@
+name: Continuous Security Validation (AWS)
+
+on:
+  workflow_dispatch: # Permite rodar manualmente pelo botão no GitHub
+  schedule:
+    - cron: '0 9 * * 1' # Roda toda segunda-feira às 09:00 UTC
+
+jobs:
+  validate-detections:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências Python
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Instalar Stratus Red Team
+        run: |
+          curl -sL https://github.com/DataDog/stratus-red-team/releases/latest/download/stratus-red-team_Linux_x86_64.tar.gz | tar -xz
+          sudo mv stratus /usr/local/bin/
+          stratus version
+
+      - name: Configurar credenciais AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Executar Validação Contínua (V2 - T1098)
+        run: |
+          python -m src.cli_v2 validate -t aws.persistence.iam-backdoor-role -m T1098 --timeout 120
