@@ -10,10 +10,10 @@
   "techniques": [
     {
       "techniqueID": "T1098",
-      "color": "#e74c3c",
-      "comment": "Status: BLINDSPOT | Fonte: Nenhum (Timeout) | MTTD: >120s",
+      "color": "#2ecc71",
+      "comment": "Status: DETECTADO | Fonte: EventBridge (Custom) | MTTD: 2.93s",
       "enabled": true,
-      "score": 0
+      "score": 100
     }
   ],
   "legendItems": [
